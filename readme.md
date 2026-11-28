@@ -57,7 +57,7 @@ This is a realistic application of **frequency counting** and **fast lookup** us
 3. **Run Tests**:
    - Execute the test file with:
      ```bash
-     python test_ransom_note.py
+     python3 test_ransom_note.py
      ```
    - Ensure all tests pass before submission.
 

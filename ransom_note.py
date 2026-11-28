@@ -9,5 +9,19 @@ def can_construct(ransomNote: str, magazine: str) -> bool:
 
     Returns:
         bool: True if ransomNote can be constructed, False otherwise.
+
+    Counts magazine characters in a dictionary, then consumes one count for
+    each character needed by the ransom note.
     """
-    pass  # TODO: Implement this function
+    # Store how many copies of each character the magazine provides.
+    character_counts = {}
+    for character in magazine:
+        character_counts[character] = character_counts.get(character, 0) + 1
+
+    for character in ransomNote:
+        if character_counts.get(character, 0) == 0:
+            return False
+        # Consume the character so it cannot be reused.
+        character_counts[character] -= 1
+
+    return True
